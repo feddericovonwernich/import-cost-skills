@@ -1,0 +1,39 @@
+{
+  "skill_name": "import-doc-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a new import document called 'humidificador-portatil.md' from this supplier page: https://example.com/product/humidifier. Extract supplier and product specs, add a pre-calculation for 180 units, and include rough sea/air shipping estimates. If any critical fields are missing, ask only targeted questions.",
+      "expected_output": "Creates a new markdown document with standardized sections (Supplier, Listings, Pre-calculations, Rough shipping estimate, Assumptions used, Data sources), uses extracted data from the provided source, and asks concise Socratic follow-ups only for missing critical inputs.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Update secador-piedra-diatomea.md with this new info: EXW is 4.85 USD and quantity is 200 units. Recompute pre-calculations and EXW-based estimate, keep existing supplier fields unless the source conflicts.",
+      "expected_output": "Updates existing document sections in place, recalculates volume/weight and EXW+freight totals for the new quantity and price, preserves unrelated notes, and keeps a clear disclaimer that totals are before duties/taxes/customs/local charges.",
+      "files": [
+        "secador-piedra-diatomea.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I only have these values from a WhatsApp supplier chat: package 22x15x10 cm, gross weight 0.85 kg/unit, EXW 6.2 USD/unit, quantity 320. Build the document and estimate sea/air shipping. I do not have a website link.",
+      "expected_output": "Builds the document from user-provided values without requiring a web link, performs all calculations with visible formulas, includes assumptions and data source marked as user-provided, and avoids inventing missing supplier details.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Update an existing import document in exact format mode. Do not rename title, headings, or bullet labels. Refresh only numbers using new quantity 240 and EXW 3.15 while preserving the template exactly.",
+      "expected_output": "Performs in-place numeric updates only, preserving original title, heading names/order, and field label wording. No section collapse, no language/style changes.",
+      "files": [
+        "lampara-led-ambiental.md"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "For logistics calculations, if both 'Selling unit package' and 'Single package size' are present, use Selling unit package + Gross weight per unit package as the basis and state that basis explicitly.",
+      "expected_output": "Chooses selling-unit packaging basis over other packaging fields, computes totals from that basis, and explicitly states basis used in calculations.",
+      "files": []
+    }
+  ]
+}
